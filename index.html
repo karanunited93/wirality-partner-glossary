@@ -85,9 +85,9 @@ label input,textarea,select{display:block;width:100%;margin-top:5px;font:400 16p
 .err{margin:0 0 12px;font-weight:600}.err:empty{display:none}
 @media(max-width:700px),(pointer:coarse){.act,#bar button{min-height:44px;padding:8px 14px}.acts .act:not(.edit){flex:1 1 auto}.tel{padding:10px 0;font-size:1.08rem}.mail{padding:9px 0;font-size:.86rem}.chips button{min-height:42px}.tabs button{min-height:44px}}
 .orghead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.logo{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line2);font:600 .95rem var(--disp);overflow:hidden}
-.logo img{position:absolute;inset:0;width:100%;height:100%;padding:5px;object-fit:contain;background:#fff;opacity:0}
-.logo.on img{opacity:1}
+.orglogo{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line2);font:600 .95rem var(--disp);overflow:hidden}
+.orglogo img{position:absolute;inset:0;width:100%;height:100%;padding:5px;object-fit:contain;background:#fff;opacity:0}
+.orglogo.on img{opacity:1}
 </style>
 </head>
 <body>
@@ -212,7 +212,7 @@ function editTerm(g,t){
 /* ---- logos: loaded from the company's website icon, with initials until (or unless) one is found ---- */
 const OTHER_ICONS=["affle.com","aeoscompany.com"];
 function logo(o){
-  const t=el("span","logo",o.org.replace(/^The /,"").split(/[^\p{L}\d]+/u).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(""));
+  const t=el("span","orglogo",o.org.replace(/^The /,"").split(/[^\p{L}\d]+/u).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(""));
   t.setAttribute("aria-hidden","true");
   if(o.site){
     const i=new Image();i.alt="";i.loading="lazy";i.referrerPolicy="no-referrer";
